@@ -18,3 +18,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+# Springdoc OpenAPI Configuration (serve static openapi.yaml)
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    url: /openapi.yaml
+    path: /swagger-ui.html
