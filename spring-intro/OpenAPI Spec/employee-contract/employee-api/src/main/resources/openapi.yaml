@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  description: API for managing employees
+  title: Employee Management API
+  version: 1.0.0
+servers:
+- url: http://localhost:8080/api
+tags:
+- description: Employee management operations
+  name: Employees
+paths:
+  /employees:
+    get:
+      operationId: getEmployees
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/Employee"
+                type: array
+          description: List of employees retrieved successfully
+      summary: Retrieve all employees
+      tags:
+      - Employees
+      x-accepts:
+      - application/json
+      x-tags:
+      - tag: Employees
+components:
+  schemas:
+    Employee:
+      example:
+        id: 101
+        name: John Doe
+        email: john@example.com
+        department: Engineering
+      properties:
+        id:
+          example: 101
+          format: int64
+          type: integer
+        name:
+          example: John Doe
+          type: string
+        email:
+          example: john@example.com
+          format: email
+          type: string
+        department:
+          example: Engineering
+          type: string
+      type: object
